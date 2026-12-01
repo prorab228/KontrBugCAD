@@ -1654,6 +1654,7 @@ a:hover {
 .property-subgroup-title.collapsible:hover
 {
     opacity: 0.85;
+    color: var(--primary-color);
 }
 
 .property-subgroup-icon
@@ -2066,6 +2067,20 @@ select option {
     margin-bottom: 8px;
     color: var(--text-secondary);
     font-size: 14px;
+}
+
+/* Сворачиваемый раздел модалки. Заголовок и шеврон — существующие
+   property-subgroup-title.collapsible / property-subgroup-chevron. */
+.modal-section > summary {
+    list-style: none;
+}
+
+.modal-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+.modal-section[open] > summary .property-subgroup-chevron {
+    transform: rotate(0deg);
 }
 
 .modal-footer {

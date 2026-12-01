@@ -1335,54 +1335,69 @@
                     <p class="property-hint" id="aiSettingsModelsStatus"></p>
                 </div>
 
-                <div class="modal-section">
-                    <h4>Параметры</h4>
-                    <div class="ai-settings-row">
-                        <label class="ai-param">Температура
-                            <input type="number" id="aiSettingsTemperature" min="0" max="2" step="0.1">
-                        </label>
-                        <label class="ai-param">Макс. токенов (0 — без ограничения)
-                            <input type="number" id="aiSettingsMaxTokens" min="0" max="32000" step="256"
-                                   placeholder="0">
-                        </label>
+                <details class="modal-section">
+                    <summary class="property-subgroup-title collapsible">
+                        <span class="property-subgroup-text">Параметры</span>
+                        <i class="fas fa-chevron-down property-subgroup-chevron is-collapsed"></i>
+                    </summary>
+
+                    <div class="property-subgroup">
+                        <div class="property-label">Генерация</div>
+                        <div class="ai-settings-row">
+                            <label class="ai-param">Температура
+                                <input type="number" id="aiSettingsTemperature" min="0" max="2" step="0.1">
+                            </label>
+                            <label class="ai-param">Макс. токенов (0 — без ограничения)
+                                <input type="number" id="aiSettingsMaxTokens" min="0" max="32000" step="256"
+                                       placeholder="0">
+                            </label>
+                            <label class="ai-param" id="aiSettingsReasoningRow" style="display:none">Глубина размышлений (GigaChat)
+                                <select id="aiSettingsReasoning" class="modal-select">
+                                    <option value="off">выключено</option>
+                                    <option value="low">низкая</option>
+                                    <option value="medium">средняя</option>
+                                    <option value="high">высокая</option>
+                                </select>
+                            </label>
+                        </div>
                     </div>
-                    <div class="ai-settings-row">
-                        <label class="ai-param">Таймаут хода, мин (0 — без лимита)
-                            <input type="number" id="aiSettingsTurnTimeout" min="0" max="120" step="5"
-                                   placeholder="10">
+
+                    <div class="property-subgroup">
+                        <div class="property-label">Лимиты и таймауты</div>
+                        <div class="ai-settings-row">
+                            <label class="ai-param">Таймаут хода, мин (0 — без лимита)
+                                <input type="number" id="aiSettingsTurnTimeout" min="0" max="120" step="5"
+                                       placeholder="10">
+                            </label>
+                            <label class="ai-param">Таймаут запроса, с (0 — без лимита)
+                                <input type="number" id="aiSettingsRequestTimeout" min="0" max="3600" step="30"
+                                       placeholder="180">
+                            </label>
+                            <label class="ai-param">Запросов в минуту (0 — без лимита)
+                                <input type="number" id="aiSettingsRpm" min="0" max="600" step="5"
+                                       placeholder="25">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="property-subgroup">
+                        <div class="property-label">Поведение</div>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="aiSettingsStream">
+                            <span>Печатать ответ по мере готовности (стриминг)</span>
                         </label>
-                        <label class="ai-param">Таймаут запроса, с (0 — без лимита)
-                            <input type="number" id="aiSettingsRequestTimeout" min="0" max="3600" step="30"
-                                   placeholder="180">
-                        </label>
-                        <label class="ai-param">Запросов в минуту (0 — без лимита)
-                            <input type="number" id="aiSettingsRpm" min="0" max="600" step="5"
-                                   placeholder="25">
-                        </label>
-                        <label class="ai-param" id="aiSettingsReasoningRow" style="display:none">Глубина размышлений (GigaChat)
-                            <select id="aiSettingsReasoning" class="modal-select">
-                                <option value="off">выключено</option>
-                                <option value="low">низкая</option>
-                                <option value="medium">средняя</option>
-                                <option value="high">высокая</option>
+                        <label class="ai-param">Режим групп инструментов
+                            <select id="aiSettingsGroupMode" class="modal-select">
+                                <option value="add" selected>Только добавлять — стабильнее кэш</option>
+                                <option value="switch">Переключать — меньше контекста</option>
                             </select>
                         </label>
+                        <p class="property-hint">
+                            «Переключать» заменяет набор групп при смене задачи; «Только добавлять»
+                            сохраняет уже открытые группы, но контекст растёт.
+                        </p>
                     </div>
-                    <label class="checkbox-row">
-                        <input type="checkbox" id="aiSettingsStream">
-                        <span>Печатать ответ по мере готовности (стриминг)</span>
-                    </label>
-                    <label class="ai-param">Режим групп инструментов
-                        <select id="aiSettingsGroupMode" class="modal-select">
-                            <option value="add" selected>Только добавлять — стабильнее кэш</option>
-                            <option value="switch">Переключать — меньше контекста</option>
-                        </select>
-                    </label>
-                    <p class="property-hint">
-                        «Переключать» заменяет набор групп при смене задачи; «Только добавлять»
-                        сохраняет уже открытые группы, но контекст растёт.
-                    </p>
-                </div>
+                </details>
             </div>
             <div class="modal-footer">
                 <button id="aiSettingsReset" class="btn-secondary">Сбросить настройки ИИ</button>
