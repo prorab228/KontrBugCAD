@@ -145,7 +145,6 @@
     }
 
     .library-grid {
-        grid-template-columns: 1fr;
         gap: 5px;
         padding: 0;
         margin: 0;
@@ -322,7 +321,7 @@
         bottom: 0 !important;
         width: auto !important;
         height: 42vh;
-        height: 42dvh;
+        height: var(--mobile-panel-height, 42dvh);
         max-height: 55dvh;
         border-left: none !important;
         border-top: 1px solid var(--border-primary);
@@ -336,7 +335,7 @@
 
     .properties-panel.hidden {
         bottom: -42vh !important;
-        bottom: -42dvh !important;
+        bottom: calc(-1 * var(--mobile-panel-height, 42dvh)) !important;
     }
 
     .properties-panel .panel-tabs {
@@ -397,7 +396,7 @@
 
     .properties-panel:not(.hidden) + .right-panel-elements .panel-toggle-btn {
         bottom: 42vh;
-        bottom: 42dvh;
+        bottom: var(--mobile-panel-height, 42dvh);
     }
 
     .properties-panel:not(.hidden) + .right-panel-elements .panel-toggle-btn i {
@@ -414,9 +413,8 @@
         top: 6px !important;
     }
 
-    /* 5. Библиотека: 3 колонки */
+    /* 5. Библиотека: колонки по ширине панели */
     .library-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
         gap: 5px;
     }
 

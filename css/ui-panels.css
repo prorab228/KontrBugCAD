@@ -1,8 +1,76 @@
 /* ============================================================
-   Закреплённая вкладка снизу правой панели.
-   Шапка переиспользует .history-toolbar, кнопка — .view-btn-compact,
-   контент — существующий .panel-content.
+   Правая панель: изменение ширины (ПК) / высоты (телефон)
+   и закреплённая вкладка снизу.
    ============================================================ */
+
+/* 2–5 колонок библиотеки: между порогами ячейки растягиваются. */
+.properties-panel {
+    container-type: inline-size;
+    container-name: right-panel;
+}
+
+@container right-panel (min-width: 316px) {
+    .library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container right-panel (min-width: 418px) {
+    .library-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container right-panel (min-width: 520px) {
+    .library-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.panel-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    z-index: 30;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.panel-resize-handle::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    width: 3px;
+    background: transparent;
+    transition: background-color 0.35s ease;
+}
+
+.panel-resize-handle:hover::after,
+.panel-resize-handle.is-resizing::after {
+    background: var(--primary-color);
+}
+
+body.is-panel-resizing {
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .panel-resize-handle {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: 10px;
+        cursor: ns-resize;
+    }
+
+    .panel-resize-handle::after {
+        top: 3px;
+        left: 10px;
+        right: 10px;
+        bottom: auto;
+        width: auto;
+        height: 1px;
+    }
+}
 
 .panel-resizer {
     flex: 0 0 6px;
@@ -18,12 +86,12 @@
 .panel-resizer::after {
     content: '';
     position: absolute;
-    left: 10px;
-    right: 10px;
+    left: 1px;
+    right: 1px;
     top: 2px;
-    height: 1px;
+    height: 3px;
     background: var(--border-primary);
-    transition: background-color 0.15s ease;
+    transition: background-color 0.35s ease;
 }
 
 .panel-resizer:hover::after,
