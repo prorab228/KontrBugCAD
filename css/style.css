@@ -1705,7 +1705,8 @@ a:hover {
 .property-hint
 {
   font-size: 12px;
-  color: #888;
+ /* color: #888;*/
+  opacity: 0.5;
   margin: 0;
 
 }
