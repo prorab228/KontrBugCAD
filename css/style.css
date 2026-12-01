@@ -34,7 +34,7 @@
 
     /* Размеры */
     --status-height: 30px;
-    --panel-width: 320px;
+    --panel-width: 330px;
     --border-radius: 10px;
     --border-radius-max: 20px;
 
@@ -865,6 +865,39 @@ a:hover {
     border-bottom-left-radius: 1px;
 }
 
+/* Таблицы в ответах ассистента.
+   Пузырь сообщения уже 92% ширины и с боковым padding — для таблицы снимаем
+   оба ограничения, иначе по бокам остаются пустые поля. */
+.ai-message:has(.ai-table) {
+    max-width: 100%;
+}
+
+.ai-message .ai-table-wrap {
+    overflow-x: auto;
+    max-width: none;
+    margin: 2px -6px;
+}
+
+.ai-message .ai-table {
+    border-collapse: collapse;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.ai-message .ai-table th,
+.ai-message .ai-table td {
+    border: 1px solid var(--border-primary);
+    padding: 3px 6px;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.ai-message .ai-table th {
+    background: rgba(255, 255, 255, 0.05);
+    font-weight: 600;
+}
+
 .ai-message-error {
     background: rgba(244, 67, 54, 0.15);
     color: #ef9a9a;
@@ -1038,6 +1071,15 @@ a:hover {
 
 .ai-param input {
     width: 110px;
+    padding: 6px 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius);
+}
+
+.ai-param select {
+    width: 160px;
     padding: 6px 8px;
     background: var(--bg-primary);
     color: var(--text-primary);

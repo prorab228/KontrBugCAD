@@ -7,7 +7,7 @@
 @media screen and (min-resolution: 120dpi) and (max-resolution: 140dpi),
        screen and (-webkit-min-device-pixel-ratio: 1.25) {
     :root {
-        --panel-width: 280px;
+        --panel-width: 300px;
         --border-radius: 5px;
     }
 
@@ -39,7 +39,7 @@
 /* ---------- ≤ 1200px: компактный десктоп ---------- */
 @media (max-width: 1200px) {
     :root {
-        --panel-width: 250px;
+        --panel-width: 280px;
     }
 
     .toolbar-container {
@@ -88,7 +88,7 @@
 /* ---------- ≤ 992px: планшет ---------- */
 @media (max-width: 992px) {
     :root {
-        --panel-width: 150px;
+        --panel-width: 250px;
         --border-radius: 5px;
     }
 

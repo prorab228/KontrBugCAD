@@ -1,0 +1,92 @@
+/* ============================================================
+   Закреплённая вкладка снизу правой панели.
+   Шапка переиспользует .history-toolbar, кнопка — .view-btn-compact,
+   контент — существующий .panel-content.
+   ============================================================ */
+
+.panel-resizer {
+    flex: 0 0 6px;
+    position: relative;
+    cursor: ns-resize;
+    touch-action: none;
+}
+
+.panel-resizer.hidden {
+    display: none;
+}
+
+.panel-resizer::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 2px;
+    height: 1px;
+    background: var(--border-primary);
+    transition: background-color 0.15s ease;
+}
+
+.panel-resizer:hover::after,
+.panel-resizer.is-dragging::after {
+    background: var(--primary-color);
+}
+
+.panel-pinned {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 70%;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-primary);
+    overflow: hidden;
+}
+
+.panel-pinned.hidden {
+    display: none;
+}
+
+/* Крестик поверх содержимого: отдельная шапка больше не нужна. */
+.panel-pinned__unpin {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 2;
+    background: var(--bg-secondary);
+    opacity: 0.75;
+}
+
+.panel-pinned__unpin:hover {
+    opacity: 1;
+}
+
+.panel-pinned__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+/* .panel-content по умолчанию скрыт; внутри закреплённой панели показываем. */
+.panel-pinned__body > .panel-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 10px;
+}
+
+.panel-tab.is-pinned {
+    color: var(--primary-light);
+}
+
+.panel-pinned.is-flash {
+    animation: panel-pinned-flash 0.55s ease;
+}
+
+@keyframes panel-pinned-flash {
+    from { box-shadow: inset 0 0 0 2px var(--primary-color); }
+    to   { box-shadow: inset 0 0 0 2px transparent; }
+}

@@ -108,6 +108,8 @@
     <script src="js/ui/ui-helper.js"></script>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ui-panels.css">
+    <link rel="stylesheet" href="css/render-window.css">
 <!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">-->
     <link rel="stylesheet" href="lib/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/icons.css">
@@ -373,10 +375,6 @@
                                 <a data-tool="meshEdit" data-tooltip-title="Редактирование меша" data-tooltip-image="images/meshEdit_demo.png" data-tooltip-description="Редактирование меша — позволяет в интерактивном режиме перемещать вершины, рёбра и грани прямо на модели, сваривать близкие вершины и разрезать рёбра, сохраняя топологию manifold.">
                                     <i class="fas fa-pen-ruler"></i> Редактирование меша
                                 </a>
-<!--                                <a href="#" data-tool="decimate" data-tooltip-title="Уменьшить полигоны">-->
-<!--                                    <i class="fas fa-compress-alt"></i>Уменьшить полигоны-->
-<!--                                </a>-->
-
 <!--                                <a href="#" data-tool="paintTool" id="paintTool" data-tooltip-title="Покраска">-->
 <!--                                    <span class="cad-icon icon-ruler"></span> Покраска-->
 <!--                                </a>-->
@@ -579,8 +577,8 @@
                                 <a href="#" class="sketch-tool-btn"  data-sketch-tool="text" data-tooltip-title="Текст (8)" data-tooltip-image="images/sketch/text_demo.png" data-tooltip-description="Создаёт текстовую надпись в виде контурных линий (полилиний)">
                                     <span class="cad-icon icon-text"></span>Текст
                                 </a>
-                                <a class="sketch-tool-btn"  data-sketch-tool="mirror" data-tooltip-title="Симметрия (9)" data-tooltip-image="images/sketch/mirror_demo.png" data-tooltip-description="Создаёт зеркальную копию выделенных объектов относительно оси (выбранной линии)">
-                                    <span class="cad-icon icon-mirror"></span> Симметрия
+                                <a class="sketch-tool-btn"  data-sketch-tool="mirror" data-tooltip-title="Отражение (9)" data-tooltip-image="images/sketch/mirror_demo.png" data-tooltip-description="Создаёт зеркальную копию выделенных объектов относительно оси (выбранной линии)">
+                                    <span class="cad-icon icon-mirror"></span> Отражение
                                 </a>
                                <a href="#" class="sketch-tool-btn" data-sketch-tool="linear_array" data-tooltip-title="Линейный (квадратный) массив (L)" data-tooltip-image="images/sketch/linear_array_demo.png" data-tooltip-description="Создаёт массив копий по горизонтали и вертикали с заданными шагами">
                                     <span class="cad-icon icon-array-linear"></span> Линейный массив
@@ -692,9 +690,9 @@
                                 <a href="#" id="constraintCircleTangent" data-tooltip-title="Две окружности (или дуги) будут касаться друг друга">
                                     <span class="cad-icon-dropdown icon-tangent-circles"></span> Касание окружностей
                                 </a>
-<!--                                <a href="#" id="constraintSymmetry">-->
-<!--                                    <span class="cad-icon-dropdown icon-mirror"></span> Симметрия-->
-<!--                                </a>-->
+                                <a href="#" id="constraintSymmetry" data-tooltip-title="Симметрия двух сущностей относительно оси. Ось — пунктирная или последняя выделенная">
+                                    <span class="cad-icon-dropdown icon-mirror"></span> Симметрия
+                                </a>
 
                                 <div class="dropdown-divider"></div>
                                 <a href="#" id="autoConstraintSelectedEntities" >
@@ -948,11 +946,11 @@
 <!--                            <i class="fas fa-bookmark"></i>-->
 <!--                        </button>-->
 
-                        <div class="search-box">
-                            <input type="text" id="librarySearch" placeholder="Поиск...">
-                            <i class="fas fa-search"></i>
+<!--                        <div class="search-box">-->
+<!--                            <input type="text" id="librarySearch" placeholder="Поиск...">-->
+<!--                            <i class="fas fa-search"></i>-->
 
-                        </div>
+<!--                        </div>-->
                     </div>
                     <!-- Оставляем как есть - фильтры будут создаваться динамически -->
                     <div class="filter-tabs">
@@ -1034,6 +1032,16 @@
                             <span id="aiModelLabel">Подключить модель</span>
                             <i class="fas fa-chevron-down"></i>
                         </button>
+                        <div class="dropdown" id="aiRoleBar">
+                            <button id="aiRoleBtn" class="ai-model-pill dropdown-toggle"
+                                    style="max-width: none;"
+                                    data-tooltip-title="Роль ассистента">
+                                <i class="fas fa-wrench" id="aiRoleIcon"></i>
+                                <span id="aiRoleLabel">Инженер</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="dropdown-menu" id="aiRoleMenu" style="min-width: 320px; max-width: 360px;"></div>
+                        </div>
                         <button id="aiChatSendBtn" class="ai-send-circle" data-tooltip-title="Отправить">
                             <i class="fas fa-arrow-up"></i>
                         </button>
@@ -1043,6 +1051,16 @@
                            accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.yml,.yaml,.log,.ini,.toml,.sql,.sh,.ps1,.gcode,.dxf">
                 </div>
             </div>
+
+            <!-- Закреплённая вкладка снизу: видна одновременно с основной -->
+            <div class="panel-resizer hidden" id="pinnedPanelResizer"></div>
+            <section class="panel-pinned hidden" id="pinnedPanel">
+                <button class="view-btn-compact panel-pinned__unpin" id="pinnedPanelUnpin"
+                        type="button" data-tooltip-title="Открепить вкладку">
+                    <i class="fas fa-xmark"></i>
+                </button>
+                <div class="panel-pinned__body" id="pinnedPanelBody"></div>
+            </section>
         </div>
 
         <div class="right-panel-elements">
@@ -1342,7 +1360,7 @@
                                    placeholder="25">
                         </label>
                         <label class="ai-param" id="aiSettingsReasoningRow" style="display:none">Глубина размышлений (GigaChat)
-                            <select id="aiSettingsReasoning">
+                            <select id="aiSettingsReasoning" class="modal-select">
                                 <option value="off">выключено</option>
                                 <option value="low">низкая</option>
                                 <option value="medium">средняя</option>
@@ -1354,6 +1372,16 @@
                         <input type="checkbox" id="aiSettingsStream">
                         <span>Печатать ответ по мере готовности (стриминг)</span>
                     </label>
+                    <label class="ai-param">Режим групп инструментов
+                        <select id="aiSettingsGroupMode" class="modal-select">
+                            <option value="add" selected>Только добавлять — стабильнее кэш</option>
+                            <option value="switch">Переключать — меньше контекста</option>
+                        </select>
+                    </label>
+                    <p class="property-hint">
+                        «Переключать» заменяет набор групп при смене задачи; «Только добавлять»
+                        сохраняет уже открытые группы, но контекст растёт.
+                    </p>
                 </div>
             </div>
             <div class="modal-footer">

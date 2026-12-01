@@ -59,7 +59,8 @@
 .lesson-edit-btn:hover { text-decoration: underline; }
 
 /* ===== ПОДСВЕТКА ИНСТРУМЕНТА ===== */
-[data-tool].tutorial-active {
+[data-tool].tutorial-active,
+[data-sketch-tool].tutorial-active {
     outline: 2px solid #4CAF50 !important;
     outline-offset: -2px;
     border-radius: var(--border-radius, 4px);
@@ -70,7 +71,8 @@
     outline-offset: -2px;
     box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
 }
-.dropdown-menu a[data-tool].tutorial-active {
+.dropdown-menu [data-tool].tutorial-active,
+.dropdown-menu [data-sketch-tool].tutorial-active {
     background-color: rgba(76, 175, 80, 0.15) !important;
     border-left: 3px solid #4CAF50 !important;
 }

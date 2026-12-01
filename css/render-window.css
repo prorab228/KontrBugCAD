@@ -1,0 +1,124 @@
+/* ============================================================
+   Плавающее окно рендера (js/ui/RenderOverlay.js).
+   Каркас, шапка и подвал — существующие .modal-content / .modal-header /
+   .modal-footer, кнопки — .close-modal / .filter-btn.
+   Здесь только позиционирование, сетка картинок и мелкие правки.
+   ============================================================ */
+
+#kc-render-ui {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2147483000;
+    font-family: Arial, sans-serif;
+}
+
+/* Окно по размеру картинки, а не на весь экран. */
+#kc-render-ui .kc-render-card {
+    width: fit-content;
+    max-width: min(92vw, 640px);
+    max-height: calc(100vh - 100px);
+}
+
+#kc-render-ui .kc-render-head {
+    padding: 8px 12px;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+#kc-render-ui .kc-render-head .close-modal {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+}
+
+/* Тулбар — .filter-tabs; правим только отступы/перенос. */
+#kc-render-ui .kc-render-toolbar {
+    padding: 6px 12px;
+    margin: 0;
+    gap: 4px;
+    flex-wrap: wrap;
+    overflow: visible;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+#kc-render-ui .kc-render-toolbar .filter-btn {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 3px 8px;
+    font-weight: 400;
+}
+
+/* .modal-body: только раскладка, отступы оставляем модальные. */
+#kc-render-ui .kc-render-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#kc-render-canvas {
+    display: grid;
+    place-content: center;
+    gap: 0;
+    min-height: 90px;
+    overflow: auto;
+    background: transparent;
+}
+
+#kc-render-canvas img {
+    display: block;
+    max-width: min(92vw, 600px);
+    max-height: 60vh;
+    object-fit: contain;
+    background: transparent;
+}
+
+#kc-render-canvas[data-count="2"] img { max-height: 34vh; }
+#kc-render-canvas[data-count="3"] img,
+#kc-render-canvas[data-count="4"] img { max-height: 28vh; }
+
+#kc-render-canvas .kc-render-cell {
+    position: relative;
+    line-height: 0;
+}
+
+#kc-render-canvas .kc-render-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 6px;
+    font: bold 11px Arial, sans-serif;
+    line-height: 18px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.68);
+}
+
+#kc-render-ui .kc-render-loading,
+#kc-render-ui .kc-render-empty,
+#kc-render-ui .kc-render-error {
+    grid-column: 1 / -1;
+    padding: 28px 18px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+#kc-render-ui .kc-render-error { color: #ff8a80; }
+
+/* .modal-footer: подпись слева, а не справа. */
+#kc-render-ui .kc-render-foot {
+    justify-content: flex-start;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#kc-render-ui .kc-render-foot[hidden] { display: none; }
