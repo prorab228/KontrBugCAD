@@ -20,3 +20,4 @@ preview*.png
 
 # Документы для заявки в реестр российского ПО
 _reestr_docs/
+articles/*
