@@ -1706,6 +1706,7 @@ a:hover {
 {
   font-size: 12px;
  /* color: #888;*/
+  color: inherit;
   opacity: 0.6;
   margin: 0;
 
