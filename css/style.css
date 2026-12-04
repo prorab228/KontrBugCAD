@@ -90,6 +90,31 @@ html, body, #viewport, canvas {
     max-width: 100%;
     display: block;
 }
+
+/* Панельный вариант штатного тултипа: только ширина/позиция, дизайн — базовый */
+.custom-tooltip--panel {
+    max-width: none;
+    overflow: visible;
+}
+
+.custom-tooltip__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.custom-tooltip__row > span:first-child { color: var(--text-secondary); }
+.custom-tooltip__row > span:last-child {
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.custom-tooltip__note {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+}
 /* ========== Светлая тема ========== */
 
 /* Тема и настройки окружения */
@@ -627,7 +652,6 @@ a:hover {
 .ai-composer {
     position: relative;
     flex: 0 0 auto;
-    margin: 0 0 5px;
     padding: 8px 8px 6px;
     background: var(--bg-primary);
     border-radius: var(--border-radius-max);
@@ -659,6 +683,35 @@ a:hover {
     gap: 2px;
     margin-top: 4px;
 }
+
+/* Строка расхода токенов: одна строка снизу под чатом, детали — в общем тултипе */
+.ai-usage-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    padding: 2px 8px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.ai-usage-bar[hidden] { display: none; }
+
+.ai-usage-bar__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ai-usage-bar__item i {
+    font-size: 9px;
+    opacity: 0.65;
+}
+
+.ai-usage-bar__item--end { margin-left: auto; }
 
 .ai-icon-btn {
     width: 28px;

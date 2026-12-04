@@ -1052,6 +1052,24 @@
                     <input type="file" id="aiFileInput" multiple hidden
                            accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.yml,.yaml,.log,.ini,.toml,.sql,.sh,.ps1,.gcode,.dxf">
                 </div>
+
+                <div class="ai-usage-bar" id="aiUsageBar" hidden
+                     data-tooltip-title="Расход токенов"
+                     data-tooltip-panel
+                     data-tooltip-delay="150">
+                    <span class="ai-usage-bar__item">
+                        <i class="fas fa-clock"></i>
+                        <span id="aiUsagePace">—</span>
+                    </span>
+                    <span class="ai-usage-bar__item">
+                        <i class="fas fa-database"></i>
+                        <span id="aiUsageTokens">—</span>
+                    </span>
+                    <span class="ai-usage-bar__item ai-usage-bar__item--end">
+                        <i class="fas fa-chart-pie"></i>
+                        <span id="aiUsageContext">—</span>
+                    </span>
+                </div>
             </div>
 
             <!-- Закреплённая вкладка снизу: видна одновременно с основной -->
@@ -1393,6 +1411,10 @@
                         <label class="checkbox-row">
                             <input type="checkbox" id="aiSettingsStream">
                             <span>Печатать ответ по мере готовности (стриминг)</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="aiSettingsUsageBar">
+                            <span>Показывать расход токенов под чатом</span>
                         </label>
                         <label class="ai-param">Режим групп инструментов
                             <select id="aiSettingsGroupMode" class="modal-select">
